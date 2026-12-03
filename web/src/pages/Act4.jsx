@@ -7,7 +7,7 @@ import { call } from '../api.js';
 import { useAction, useResource } from '../hooks.js';
 import { remember, useStory } from '../story.js';
 import { useAuth, ErrorNotice, SignInNotice, Mono } from '../components/ui.jsx';
-import { ActHero, Riddle, Said, Refusal, AnswerForm, wink } from '../components/codex.jsx';
+import { ActHero, Riddle, Said, Refusal, AnswerForm, wink, answerWink } from '../components/codex.jsx';
 
 function Versions({ info }) {
   if (!info || info.missing) return null;
@@ -76,7 +76,7 @@ export default function Act4() {
         </div>
         <AnswerForm id="act4-answer" label="Your answer to riddle III" onSubmit={(w) => answer.run(w)} busy={answer.busy} />
         <ErrorNotice error={answer.error} title="The last page" />
-        {res && res.outcome !== 'opened' && <Refusal v={res.vault} wink={wink.act1} />}
+        {res && res.outcome !== 'opened' && <Refusal v={res.vault} wink={answerWink(res)} />}
         <Said v={res?.vault} />
       </section>
       <section className={`vg-card stack burn${story.burned ? ' burn--done' : ''}`} aria-labelledby="burn-h">

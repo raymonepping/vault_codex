@@ -152,3 +152,10 @@ export const wink = {
   act4: 'The old map is ash.',
   ledger: 'The ledger never wrote down the answers. It can still confirm them.',
 };
+
+// A decrypt runs with the signed-in person's own token. A 403 is then about
+// who is signed in, not about the answer, so say that instead of the wink.
+export function answerWink(res) {
+  if (res?.outcome !== 'forbidden') return wink.act1;
+  return `You are signed in as ${res.vault?.as || 'someone else'}, who may not decrypt the clues. Only the Seeker can: sign out, then sign in as Seeker.`;
+}

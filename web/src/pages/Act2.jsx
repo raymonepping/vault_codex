@@ -7,7 +7,7 @@ import { call } from '../api.js';
 import { useAction, useResource } from '../hooks.js';
 import { remember, useStory } from '../story.js';
 import { useAuth, ErrorNotice, SignInNotice, Mono, StatePill } from '../components/ui.jsx';
-import { ActHero, Riddle, Said, Refusal, AnswerForm, wink } from '../components/codex.jsx';
+import { ActHero, Riddle, Said, Refusal, AnswerForm, wink, answerWink } from '../components/codex.jsx';
 
 function useCountdown(letter) {
   const [left, setLeft] = useState(null);
@@ -166,7 +166,7 @@ export default function Act2() {
           hint={seal === 'delivered' || opened ? null : seal === 'broken' ? 'The seal is broken: press "Ask the Archivist for a new letter", then "Courier receives it" (within its TTL).' : 'First: the Archivist seals a letter, then the Courier receives it (within its TTL).'}
         />
         <ErrorNotice error={answer.error} title="The letter" />
-        {answerRes && answerRes.outcome !== 'opened' && <Refusal v={answerRes.vault} wink={wink.act1} />}
+        {answerRes && answerRes.outcome !== 'opened' && <Refusal v={answerRes.vault} wink={answerWink(answerRes)} />}
         <Said v={answerRes?.vault} />
         {opened && (
           <a className="secondary-button next-act" href="#/act-3">

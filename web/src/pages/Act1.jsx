@@ -6,7 +6,7 @@ import { call } from '../api.js';
 import { useAction } from '../hooks.js';
 import { remember, useStory } from '../story.js';
 import { useAuth, ErrorNotice, SignInNotice, Mono } from '../components/ui.jsx';
-import { ActHero, Riddle, Said, Refusal, AnswerForm, Attempts, wink } from '../components/codex.jsx';
+import { ActHero, Riddle, Said, Refusal, AnswerForm, Attempts, answerWink } from '../components/codex.jsx';
 
 export default function Act1() {
   const me = useAuth();
@@ -37,7 +37,7 @@ export default function Act1() {
         </div>
         <AnswerForm id="act1-answer" label="In which land?" onSubmit={(w) => answer.run(w)} busy={answer.busy} />
         <ErrorNotice error={answer.error} title="Act I" />
-        {last && last.outcome !== 'opened' && <Refusal v={last.vault} wink={wink.act1} />}
+        {last && last.outcome !== 'opened' && <Refusal v={last.vault} wink={answerWink(last)} />}
         <Attempts items={attempts} />
         <p className="explain codex-note">
           <strong>Context is not a password.</strong> A one-word answer falls to a dictionary in seconds. Here it shows the mechanism: a ciphertext bound to a context only that context opens.
