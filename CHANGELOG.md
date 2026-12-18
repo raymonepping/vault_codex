@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- `make test-ui`, `test-ui-headed` and `screenshots` install `e2e/` dependencies when
+  `node_modules` is missing or older than the lockfile.
 - A stage reset forgets the session's old letter and council request: after
   `make show-ready` the right answer was refused.
 - POSTs from another local site (any other `https://localhost` port) are
